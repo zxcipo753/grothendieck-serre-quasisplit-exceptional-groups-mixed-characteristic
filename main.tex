@@ -1,0 +1,1262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=28mm,bottom=29mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Grothendieck--Serre for quasi-split exceptional groups in mixed characteristic},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfsubject={Generically trivial torsors over regular local rings}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\corestr}{cor}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\Div}{Div}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\M}{\mathcal M}
+\newcommand{\I}{\mathcal I}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\scov}{\mathrm{sc}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\title{Grothendieck--Serre for quasi-split exceptional\\ groups in mixed characteristic}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}\and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $R$ be a regular local ring of mixed characteristic $(0,p)$, possibly
+ramified. We prove that generically trivial torsors under quasi-split
+groups of types $F_4$, $E_6$ and $E_7$ are trivial if $p>3$, or if $R$
+is excellent of dimension three. This includes outer $E_6$ and central
+quotients. For every form of $G_2$ we prove injectivity on torsor
+classes if $p$ is odd or $R$ is excellent of dimension three. No
+Henselian hypothesis is needed. We lift torsors to an unramified
+local ring. Away from $p$, a degree-three purity calculation with
+divisible coefficients controls the Rost invariant of the lift.
+On an excellent threefold we use two residual intersections to
+obtain a flag over a finite flat local complete intersection
+whose degree is coprime to any prescribed integer.
+\end{abstract}
+
+\section{Introduction}
+
+Let $(R,\mm,k)$ be a Noetherian regular local ring of mixed
+characteristic $(0,p)$, and let $K=\Frac R$. For a reductive
+$R$-group $G$, write
+\[
+ \rho_G\colon H^1(R,G)\longrightarrow H^1(K,G),\qquad
+ \cK(R,G)=\rho_G^{-1}(1).
+\]
+We use fppf torsors, equivalently étale torsors for smooth groups.
+The Grothendieck--Serre conjecture asserts that $\cK(R,G)=\{1\}$.
+To compare two arbitrary torsors with isomorphic generic fibres,
+one must trivialize their isomorphism torsor. Its structure
+group is a pure inner twist of $G$ and may have no Borel subgroup
+even when $G$ is split.
+
+\begin{theorem}\label{th:main}
+Let $G$ be a quasi-split reductive $R$-group. Suppose every simple
+component of its geometric Dynkin diagram has type $F_4$, $E_6$ or
+$E_7$. Then $\cK(R,G)=\{1\}$ in either of the following cases.
+\begin{enumerate}
+\item $p>3$, with no restriction on $\dim R$ or on excellence.
+\item $R$ is excellent and $\dim R=3$, with no restriction on $p$.
+\end{enumerate}
+The result allows the quasi-split outer form of $E_6$, permutations of
+components, a central torus and arbitrary central quotients.
+\end{theorem}
+
+\begin{theorem}\label{th:g2}
+If $G$ is any form of $G_2$, then $\rho_G$ is injective for odd $p$
+in every dimension and for $p=2$ when $R$ is excellent of dimension three.
+\end{theorem}
+
+Neither theorem assumes that $R$ is Henselian or that $k$ is perfect
+or infinite. In particular $p$ may belong to $\mm^2$. For split $F_4$ at $p>3$,
+Theorem~\ref{th:main} says that an
+étale form of the split Albert algebra which splits over $K$ already
+splits over $R$. Theorem~\ref{th:g2} compares \emph{two} octonion
+algebras, neither of which need be split.
+
+\subsection{The problem with lifting a generic section}
+
+Česnavičius proved the quasi-split case over unramified regular local
+rings \cite[Theorem~1.2]{Ces}. For an earlier result specific to
+$F_4$, Chernousov \cite[Theorem~1]{Cher} treated regular local rings
+containing a field of characteristic zero when the generic group has
+trivial $g_3$. The issue here is the ramified base. Even a simple
+presentation such as
+\[
+ R=\left(\ZZ_{(p)}[x,y,z]/(p-x^2-y^2-z^2)\right)_{(x,y,z)}
+\]
+illustrates a difficulty. Deleting the equation gives a regular
+unramified local ring $P$ mapping onto $R$. A point over $K$ specifies
+a point above a height-one prime of $P$. It supplies no point over
+$\Frac P$. In general one must pass from a point above a prime of
+arbitrary height to a point above the generic point.
+
+We retain the equations as the ideal of a Henselian pair. For a
+finite type model localized at a prime, say $B=P/J\subset R$, we use
+the diagram
+\begin{equation}\label{eq:span}
+ P\longrightarrow S=P^h_J\twoheadrightarrow B\lhook\joinrel\longrightarrow R .
+\end{equation}
+Here $P$ is a polynomial local ring over $\ZZ_{(p)}$ and $S$ is
+unramified. The Henselian pair permits lifting the group and torsor.
+If the lift is generically trivial, \cite[Theorem~1.2]{Ces} gives a
+section over $S$, which pulls back to $R$. We never require a map
+$\Frac S\to K$.
+
+Over fields of characteristic zero, Garibaldi's theorems
+\cite[Main Theorem~0.1 and Theorem~0.5]{Gar} reduce the remaining
+question for the simply connected factors to the vanishing of the
+Rost invariant. We give two ways of obtaining this vanishing.
+
+\begin{itemize}
+\item For $\ell\ne p$ we extend the $\ell$-primary component of the
+invariant over the auxiliary ring. Specializing at the generic point
+of the quotient and then passing to $R$ kills the class. To return
+from $R$ to the auxiliary ring we enlarge the model $B$.
+The key input is exactness in degree three for
+$\QQ_\ell/\ZZ_\ell(2)$, proved in Section~\ref{sec:purity} by
+computing a cyclic operation on complexes with support.
+\item In excellent dimension three we move the graph of a rational
+flag to a finite locally free algebra of controlled rank. We keep a
+local complete intersection throughout the construction. This is
+what permits us to lift the algebra itself through \eqref{eq:span}.
+A restriction--corestriction argument then works also at the residue
+prime. This proof is independent of the degree-three calculation.
+\end{itemize}
+
+\subsection{Related results and scope}
+
+The geometric argument is related to the moving method of
+Panin and Pimenov \cite{PP}. Tursunbaev \cite[Lemma~2.1]{Tur} lowers
+the dimensions of closed fibres while preserving odd generic degree
+after a rational extension of the base. Here we take residual ideals
+in a fixed smooth ambient scheme and control the conormal matrix at
+every point of the closed fibre. We obtain a finite flat algebra over
+the original ring, of rank coprime to any prescribed integer.
+
+Guo \cite[Theorem~1.1]{Guo} treats quasi-split groups on regular
+local surfaces. A different approach in the authors' paper
+\cite[Theorem~2]{PW} produces a monogenic finite étale splitting
+algebra of rank $1$ modulo $N$ for generically trivial semisimple
+torsors. It applies for every $N\ge2$ in excellent dimension at most
+three, and for $N$ prime to $p$ under an arithmetic hypothesis on
+the base. The corollary following that theorem uses Feld's regular
+approximation theorem \cite[Theorem~1.1]{Feld} to remove the latter
+hypothesis. Taking $N=6$ would therefore also supply the input to
+Proposition~\ref{prop:flag} for the groups of Theorem~\ref{th:main}
+after simply connected reduction.
+
+Theorem~\ref{th:g2} gives an alternative proof of the $G_2$ result
+in \cite[Theorem~1 and the corollary following Theorem~2]{PW}.
+At odd primes the isometry result of \cite[Corollary~6.4]{Tur}
+also applies to octonion norms. Our proof passes through the split
+group $\Spin_{14}$. All comparisons with \cite{Feld,Guo,PW,Tur}
+are for context only. Neither lifting argument uses those results.
+
+\section{Reduction to an unramified local ring}\label{sec:lift}
+
+We prove a slightly more general kernel assertion to include the
+classical factors needed for the applications. In the table, a split
+factor is required to be split over the corresponding connected
+component of the finite étale scheme of simple factors.
+
+\begin{prop}\label{prop:list}
+Let $G$ be quasi-split reductive. Suppose that every component of
+the derived diagram occurs in the following table and satisfies
+the indicated condition. Then $\cK(R,G)=\{1\}$.
+\begin{center}
+\normalfont
+\begin{tabular}{lll}
+\toprule
+Type & Arbitrary dimension & Excellent dimension three\\
+\midrule
+$F_4,E_6,E_7$ & $p>3$ & all $p$\\
+$G_2$ & $p\ne 2$ & all $p$\\
+split $D_j$, $4\le j\le 7$ & $p\ne 2$ & all $p$\\
+split $A_j$, $j\ge 1$ & all $p$ & all $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+
+By \cite[Proposition~2.2]{Ces} it suffices to prove this for
+$H=(G^{\der})^{\scov}$. The required factoriality holds because the
+strict Henselizations of the local rings of $R$ are regular local.
+This reduction applies even when the residue characteristic divides
+the order of the kernel of a central isogeny.
+
+By the structure theorem for semisimple simply connected groups
+\cite[Exp.~XXIV, \S\S5, 8]{SGA}, we have
+\begin{equation}\label{eq:decompose}
+ H=\prod_i\Res_{A_i/R} H_i .
+\end{equation}
+Here $A_i$ is connected finite étale over $R$, hence a regular
+semilocal domain, and $H_i$ is quasi-split simply connected with
+absolutely simple fibres. The connected components of a Noetherian
+regular scheme are integral. A generically trivial $H$-torsor $E$
+corresponds by finite étale descent to $H_i$-torsors $E_i$ trivial
+over $\Frac A_i$. We use the same correspondence after base change.
+
+\subsection{The field criterion}\label{sec:field}
+
+For a simply connected absolutely simple group $D$ over a field $F$
+of characteristic zero, let
+\[
+ r_D\colon H^1(F,D)\longrightarrow H^3(F,\QQ/\ZZ(2))
+\]
+denote the normalized Rost invariant. We use its naturality under
+field extensions and its order for split groups
+\cite[\S31]{KMRT}. For split $G_2,D_j$ in the table the order is
+two. For split $F_4,E_6,E_7$ the respective orders are $6,6,12$.
+In outer type $E_6$, restriction to the quadratic diagram field and
+corestriction show that $12$ annihilates every value. Thus only the
+primes $2,3$ enter in the first row. For all these groups the fibre
+of $r_D$ over zero consists of the trivial class by
+\cite[Theorems~0.1 and~0.5]{Gar}. In particular the result for $D_7$
+uses the split hypothesis. Split simply connected type $A_j$ has
+trivial $H^1$ over a field by Hilbert's Theorem~90 and the determinant
+sequence.
+
+\subsection{Choice of the model}\label{sec:model}
+
+Write $R$ as the directed union of its finitely generated
+$\ZZ_{(p)}$-subalgebras localized at the contraction of $\mm$.
+Choose one such $B$ carrying \eqref{eq:decompose}, the groups with
+Borels and the torsors. All these data descend by finite presentation.
+For clarity, the simply connected quasi-split groups here may be
+taken to be pinned diagram twists of split groups. Indeed, after
+choosing a maximal torus in a Borel, the ambiguity in lifting the
+diagram data to a Borel pair is a torsor under the adjoint maximal
+torus, by the automorphisms of a pinned group \cite[\S7.1]{Con}.
+Its first cohomology vanishes over a semilocal ring by
+\cite[Lemma~2.1]{Ces}. The choice of a torus in the Borel over the
+affine base follows from the vector group filtration of its unipotent
+radical \cite[Exp.~XXVI]{SGA}. Thus we may descend finite étale
+diagram data, retaining split factors as split.
+
+Each $A_{i,B}$ is finite free over the local domain $B$ and embeds
+in $A_i$ by flatness of $A_{i,B}$ over $B$. In particular it is a
+domain. Enlarge $B$ so that $E_{i,B}$ has a point over
+$\Frac A_{i,B}$ for every $i$. Indeed the coordinates of a given
+generic section use only finitely many numerators and nonzero
+denominators in the union of the $A_{i,B}$. This step identifies the
+precise residue fields over which we have sections.
+
+Present $B=P/J$ with $P=\ZZ_{(p)}[X_1,\dots,X_N]_{\mathfrak n}$,
+where $\mathfrak n$ is the inverse image of the maximal ideal of $B$.
+Use the Henselization $S=P^h_J$ of the pair $(P,J)$, so $S/JS=B$.
+The ring $S$ is Noetherian and flat over $P$ by \cite[Tag 0AGV]{Stacks}.
+It is local since $JS$ lies in its Jacobson radical. Its maximal
+ideal is $\mathfrak n S$ and its residue field is that of $P$.
+By flatness the associated graded rings at the maximal ideals agree.
+Thus $S$ is regular local with $p$ part of a regular system of
+parameters.
+
+Lift $A_{i,B}$ and the finite étale diagram data along $(S,JS)$.
+Finite étale algebras are invariant under Henselian pairs, as are
+idempotents in finite algebras \cite[Tags 09XI, 09ZL]{Stacks}.
+The resulting $A_{i,S}$ are connected regular semilocal domains.
+For the lifted groups $H_{i,S}$, Bouthier--Česnavičius
+\cite[Theorem~2.1.6]{BC} give bijections
+\[
+ H^1(A_{i,S},H_{i,S})\ \xrightarrow{\ \sim\ }\
+ H^1(A_{i,B},H_{i,B}).
+\]
+Indeed the groups are smooth affine and a finite algebra over a
+Henselian pair carries the induced Henselian pair. Denote the lifts
+by $E_{i,S}$, and the corresponding group and torsor over $S$ by
+$H_S,E_S$. The subscript $S$ denotes a lift. Pullback along $S\to R$
+recovers $H,E$.
+
+\begin{lemma}\label{lem:end}
+If, for one such model, all $E_{i,S}$ are trivial over
+$F_i=\Frac A_{i,S}$, then $E$ is trivial over $R$.
+\end{lemma}
+\begin{proof}
+Since $A_{i,S}\otimes_S\Frac S=F_i$, the torsor $E_S$ is generically
+trivial. The group $H_S$ is quasi-split and $S$ is unramified.
+Apply \cite[Theorem~1.2]{Ces} to $S$ and pull the resulting section
+back along $S\to B\to R$.
+\end{proof}
+
+\section{Exactness in degree three}\label{sec:purity}
+
+Let $A$ be a finite-dimensional Noetherian regular semilocal domain,
+$X=\Spec A$, $F=\Frac A$, and $\ell$ a prime invertible in $A$.
+In Sections~\ref{sec:purity} and~\ref{sec:transport} write $D=\QQ_\ell/\ZZ_\ell$ and let $D(j)$ denote
+its Tate twists. Cohomology with these coefficients is étale.
+Write $X^{(a)}$ for the set of codimension-$a$ points.
+
+\begin{prop}\label{prop:exact}
+The following residue sequence is exact.
+\begin{equation}\label{eq:exact}
+ 0\longrightarrow H^3(X,D(2))\longrightarrow H^3(F,D(2))
+ \xrightarrow{\oplus\partial_x}
+ \bigoplus_{x\in X^{(1)}} H^2(\kappa(x),D(1)).
+\end{equation}
+\end{prop}
+
+The obstruction to the two assertions in \eqref{eq:exact} occurs
+one row lower in the coniveau spectral sequence. That row involves
+tame symbols and codimension-two cycles. We first calculate the
+difference between the cokernel of the symbols and the cycle group.
+It is sufficient to show that this difference is torsion.
+
+\subsection{Tame symbols with integral coefficients}
+
+Let $\M^a$ denote the abelian category of finite $A$-modules supported
+in codimension at least $a$. Put $C=K_0(\M^2)$ and
+$F^aC=\operatorname{im}(K_0(\M^a)\to C)$ for $a\ge 2$.
+Let $Z^a(X)$ be the free abelian group on $X^{(a)}$.
+
+\begin{lemma}\label{lem:tame}
+There is an exact sequence
+\begin{equation}\label{eq:tame}
+ K_2(F)\xrightarrow{\partial}
+ \bigoplus_{x\in X^{(1)}}\kappa(x)^\times
+ \xrightarrow{b} C\longrightarrow 0 ,
+\end{equation}
+with $\partial$ given by tame symbols up to a common sign convention.
+The group $C$ is generated by classes of quotients by regular
+sequences of length two.
+\end{lemma}
+\begin{proof}
+Use Quillen localization and dévissage for the filtration by
+$\M^a$ \cite[\S\S5,7]{Quillen}. Regularity identifies the $K$-theory
+of finite modules with that of projectives. The maps
+$K_i(A)\to K_i(F)$ are injective for $i=0,1$ by rank and determinant
+over a commutative semilocal domain. Hence
+\[
+ K_2(F)\longrightarrow K_1(\M^1),\qquad
+ F^\times\longrightarrow K_0(\M^1)
+\]
+are surjective. Composing the second map with the codimension-one
+length map gives the principal divisor, up to sign. Its kernel is
+$A^\times$ by normality, exactly the kernel of the second map.
+Consequently $K_0(\M^1)\to Z^1(X)$ is injective. The localization
+sequence for $\M^2\subset\M^1$ now gives \eqref{eq:tame}.
+The first arrow is identified by localizing at each height-one prime
+and using the discrete valuation boundary \cite[Chs.~III, V]{Weibel}.
+
+The ring $A$ is factorial since it is locally factorial and
+$\Pic A=0$. At a prime $(f)$ of height one the boundary of
+$\bar a/\bar b\in\Frac(A/(f))^\times$ is
+\[
+ [A/(f,a)]-[A/(f,b)]
+\]
+up to sign, by taking the cokernels of the two injective
+multiplications on $A/(f)$. Each nonzero quotient has the asserted
+form.
+\end{proof}
+
+\subsection{The length map}
+
+The map
+\[
+ L\colon C\longrightarrow Z^2(X),\qquad
+ [M]\longmapsto \bigl(\length_{A_y}M_y\bigr)_{y\in X^{(2)}}
+\]
+is surjective with kernel $F^3C$, by prime filtrations.
+Working in ordinary $K_0(A)$ would forget all these lengths.
+We use an operation which retains the support condition and
+distinguishes the codimensions by its eigenvalues. This is a
+variant of the cyclic Adams operation of Brown, Miller, Thompson
+and Walker \cite{BMTW}. Averaging over the cyclic group lets us
+work without adjoining roots of unity.
+
+\begin{lemma}\label{lem:length}
+The group $F^3C$ has bounded exponent. In particular
+\begin{equation}\label{eq:div}
+ L\otimes D\colon C\otimes_{\ZZ}D\xrightarrow{\ \sim\ } Z^2(X)\otimes_{\ZZ}D.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a prime $q$ invertible in $A$, for example $q=\ell$.
+Identify $K_0(\M^a)$ with the group of bounded finite projective
+complexes with homology in $\M^a$, modulo quasi-isomorphisms and
+triangle relations. Alternating homology gives one map. Finite
+projective resolutions give the inverse by the horseshoe lemma and
+truncation, since over $A$ every finite module has finite projective
+dimension.
+
+Let the cyclic group $C_q$ rotate the factors of $P^{\otimes q}$
+with the Koszul sign. Define
+\[
+ T[P]=q\big[(P^{\otimes q})^{C_q}\big]-[P^{\otimes q}] .
+\]
+Averaging makes the invariant complex a direct summand. Both
+complexes are acyclic wherever $P$ is acyclic. The construction
+preserves quasi-isomorphisms because the complexes are bounded
+projectives and invariants are exact.
+
+For additivity, take a degreewise split short exact sequence of
+complexes and filter the tensor power of its middle term by the
+number of quotient factors. In the associated graded, every mixed
+word in subobject and quotient has a free cyclic orbit since $q$
+is prime. For such an orbit, projection to one summand identifies
+the invariants with that summand, and the underlying class is $q$
+times its class. The contributions cancel. The two constant words
+give additivity. The cone sequence of the identity then gives the
+sign for a shift, and the cone sequence of any map gives the triangle
+relation. This proves that $T$ is an endomorphism for each support
+bound. It commutes with localization and with weakening that bound.
+
+On the Koszul complex $P$ of a regular sequence of length $a>0$,
+\begin{equation}\label{eq:eigen}
+ T[P]=c_a[P],\qquad c_a=(q-1)q^a .
+\end{equation}
+Indeed, for each generator in the tensor power take the average of
+its $q$ copies, with the original differential, and the augmentation
+summand $W$ of the permutation module, with zero differential.
+The remaining graded factor is $\bigwedge^\bullet(W^{\oplus a})$.
+Its alternating rank is zero. Its invariant alternating rank is
+\[
+ \frac1q\sum_{g\in C_q}\det(1-g\mid W)^a
+   =\frac{q-1}{q}\,q^a .
+\]
+The identity contributes zero, and for each nonidentity element
+the eigenvalues on $W$ are the nontrivial $q$th roots of unity.
+This calculation over $\QQ$ gives the ranks over $\ZZ[1/q]$,
+where the exterior modules and their invariant summands are free.
+Averaging commutes with base change to $A$, proving \eqref{eq:eigen}.
+
+Lemma~\ref{lem:tame} gives $T=c_2$ on $C$. On the other hand $T$
+acts by $c_a$ on $F^aC/F^{a+1}C$. To see this, first work in
+$K_0(\M^a)$ modulo the image of $K_0(\M^{a+1})$, identified with
+$Z^a(X)$ by lengths. At a prime $\mathfrak q$ of height $a$, a
+resolution of $A/\mathfrak q$ resolves the residue field of the
+regular local ring $A_{\mathfrak q}$, so \eqref{eq:eigen} applies
+there. It is acyclic at every other height-$a$ prime. The assertion
+passes to the indicated quotient of $F^aC$. Thus
+\[
+ (c_a-c_2)F^aC\subset F^{a+1}C\qquad(a\ge3).
+\]
+The product of the nonzero differences for $3\le a\le\dim A$
+annihilates $F^3C$. Tensoring the length sequence with $D$ proves
+\eqref{eq:div}, since a torsion group tensored with a divisible
+group vanishes.
+\end{proof}
+
+\subsection{The coniveau row}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact}]
+Filter by codimension of supports and use Gabber's absolute purity
+theorem at the closed points of the regular local rings $\OO_{X,x}$
+\cite[Théorème~3.1.1]{Riou}. This gives
+\[
+ E_1^{a,b}=\bigoplus_{x\in X^{(a)}}
+ H^{b-a}(\kappa(x),D(2-a))\quad\Longrightarrow\quad
+ H^{a+b}(X,D(2)).
+\]
+One may take the filtered colimit of the finite-coefficient spectral
+sequences. The codimension filtration is finite. By Kummer theory
+the row $b=2$ is
+\begin{equation}\label{eq:row}
+ H^2(F,D(2))\longrightarrow
+ \bigoplus_{x\in X^{(1)}}\kappa(x)^\times\otimes D
+ \longrightarrow Z^2(X)\otimes D .
+\end{equation}
+The transition on $\ZZ/\ell^r(j)$ is multiplication by $\ell$ on
+compatible generators of the Tate lattice. In the Kummer quotient
+this raises representatives to the $\ell$th power.
+
+By Matsumoto's presentation and the Steinberg relation, sending
+$\{u,v\}\otimes(1/\ell^r)$ to the cup product of the two Kummer
+classes at level $\ell^r$ defines a map
+\[
+ K_2(F)\otimes D\longrightarrow H^2(F,D(2)).
+\]
+Here $1/\ell^r$ is read modulo $\ZZ_\ell$. Compatibility follows by
+reducing the two classes at level $r+1$ to level $r$ and multiplying
+their product by $\ell$. The residue of the product is the Kummer
+class of the tame symbol up to sign, by the uniformizer boundary and
+the product rule. Thus the first image in \eqref{eq:row} contains
+the image of $\partial\otimes D$.
+
+Since $d_1^2=0$, the second arrow of \eqref{eq:row} factors by
+\eqref{eq:tame} through $C\otimes D$. We identify this factor map
+component by component. Fix a height-two point $y$ and repeat
+\eqref{eq:tame} and \eqref{eq:row} over $A_y$. The localized
+factor map has source $K_0(\M^2(A_y))\otimes D=D$ by length and
+target $D$. It computes the $y$-component of the global factor map
+after precomposition with localization, since the two rows commute
+with localization and $b\otimes D$ is surjective. Choose regular parameters
+$u,v$ in $A_y$. The element $\bar v$ on $(u)$ maps by $b$ to the
+residue field class up to sign. Its étale boundary at level $\ell^r$
+is $1$ up to sign by the uniformizer formula for the regular flag
+$(u)\subset(u,v)$ and composition of Gysin maps
+\cite[Théorème~2.3.3]{Riou}. These elements determine the entire
+local factor map. Naturality of localization therefore identifies
+the global map with \eqref{eq:div} up to signs, without a regularity
+assumption on the closures of arbitrary height-one points.
+
+It follows that $E_2^{1,2}=E_2^{2,2}=0$. In total degree three the
+only possible positive-filtration term was $(1,2)$. The only possible
+target of a higher differential from $(0,3)$ was $(2,2)$, since
+$E_1^{a,b}=0$ for $b<a$. Thus the edge map identifies $H^3(X,D(2))$
+with the kernel of the first residue map in row three.
+\end{proof}
+
+\begin{remark}
+Divisibility was used exactly in \eqref{eq:div}. Bounded torsion
+need not disappear on tensoring with $\ZZ/\ell^r$. The argument
+requires neither an integral Gersten assertion nor its analogue with
+fixed finite coefficients.
+\end{remark}
+
+\section{Transport of the Rost invariant}\label{sec:transport}
+
+Suppose that $A,F,\ell,D$ are as in Section~\ref{sec:purity} and
+$\operatorname{char}F=0$. Let $H'$ be simply connected semisimple
+over $A$ with absolutely simple fibres, and $V$ an $H'$-torsor.
+Denote the $\ell$-primary component of the Rost invariant of its
+generic fibre by $r_\ell(V_F)$.
+
+\begin{lemma}\label{lem:rost}
+There is a unique class
+$\alpha_\ell(V)\in H^3(A,D(2))$ restricting to $r_\ell(V_F)$.
+If $z\in\Spec A$ and $V_z$ has a $\kappa(z)$-point, then
+$\alpha_\ell(V)|_{\kappa(z)}=0$.
+\end{lemma}
+\begin{proof}
+Let $x$ have height one and put $L=\kappa(x)$. The local ring of
+$V_{A_x}$ at the generic point of its special fibre is a DVR of
+ramification index one over $A_x$, with residue field $L(V_x)$.
+Indeed the morphism is smooth with geometrically integral fibres
+and the base uniformizer cuts out a reduced divisor. The function
+field of $V$ trivializes $V_F$. The residue formula under extension
+of discretely valued fields, with $\ell$ invertible, shows that
+$\partial_x r_\ell(V_F)$ dies in $H^2(L(V_x),D(1))$.
+The factor in that formula is the ramification index, as follows
+from the boundary of a uniformizer.
+
+By Kummer theory the residue group is $\Br(L)[\ell^\infty]$.
+We recall why $\Br(L)\to\Br(L(V_x))$ is injective. Over a separable
+closure $L_s$, the variety $W=(V_x)_{L_s}$ is isomorphic to a split
+simply connected semisimple group. It has only constant units and
+$\Pic W=0$ \cite[\S6]{Sansuc}. With $\Gamma=\operatorname{Gal}(L_s/L)$,
+the divisor sequence is therefore
+\[
+ 1\longrightarrow L_s^\times\longrightarrow L_s(W)^\times
+ \longrightarrow\Div(W)\longrightarrow 0 .
+\]
+The permutation module $\Div(W)$ has zero $H^1$ by Shapiro's lemma
+and continuity. Thus $H^2(\Gamma,L_s^\times)$ injects into
+$H^2(\Gamma,L_s(W)^\times)$. The latter injects into $\Br(L(V_x))$
+by inflation and Hilbert's Theorem~90, since geometric integrality
+identifies $\Gamma$ with the group of $L_s(W)/L(V_x)$.
+All residues vanish, so Proposition~\ref{prop:exact} gives existence
+and uniqueness.
+
+For the second assertion pass to the ordinary Henselization
+$A_z^h$. It is a regular local domain with residue field $\kappa(z)$
+and fraction field extending $F$. Smoothness lifts the given point
+to $A_z^h$. By field functoriality the pulled-back cohomology class
+is generically zero, hence zero by Proposition~\ref{prop:exact}
+over $A_z^h$. Restrict to its residue field.
+\end{proof}
+
+\begin{prop}\label{prop:good}
+Proposition~\ref{prop:list} holds under the conditions in its
+arbitrary-dimensional column.
+\end{prop}
+\begin{proof}
+Choose a model as in Section~\ref{sec:model}. For each $i$ and each
+prime $\ell$ required by Section~\ref{sec:field} we have $\ell\ne p$.
+Apply Lemma~\ref{lem:rost} to $E_{i,S}$ over $A_{i,S}$, obtaining
+$\alpha_{i,\ell}$. Consider
+\[
+ A_{i,S}\twoheadrightarrow A_{i,B}\lhook\joinrel\longrightarrow A_i .
+\]
+The first map has prime kernel and the residue field at that prime
+is $\Frac A_{i,B}$. The torsor is already trivial over this field
+by the choice of $B$. Lemma~\ref{lem:rost} gives zero upon
+restriction to that point. As $\Frac A_{i,B}\subset\Frac A_i$,
+the class on $A_i$ is generically zero, so is zero by
+Proposition~\ref{prop:exact}. No regularity of $B$ is needed.
+
+By continuity of étale cohomology \cite[Tag 03Q4]{Stacks} we may
+enlarge $B$ to a single $B'\subset R$ such that all the classes
+vanish on $A_{i,B'}=A_{i,B}\otimes_B B'$. Indeed $A_i$ is the
+filtered colimit of these rings. A class is represented at a
+finite coefficient level, and its vanishing may be witnessed at
+a higher one. There are only finitely many pairs $(i,\ell)$.
+
+Adjoin variables for the new generators to $P$ and localize at the
+new contracted prime to obtain $P'$. Write $B'=P'/J'$ and put
+$S'=(P')^h_{J'}$. The universal property of the Henselization gives
+a commutative diagram
+\[
+\begin{array}{ccccc}
+ P &\longrightarrow & S &\longrightarrow & B\\
+ \downarrow &&\downarrow &&\downarrow\\
+ P'&\longrightarrow & S'&\longrightarrow & B'.
+\end{array}
+\]
+It is essential that the middle vertical map be injective. The
+composite $P\to S'$ is injective by construction and faithful
+flatness of $P'\to S'$. Since $S$ is a domain ind-étale over $P$,
+$S\otimes_P\Frac P$ is a domain algebraic over a field, hence a
+field. The kernel of $S\to S'$ is disjoint from $P\setminus\{0\}$
+and must be zero. Finite freeness now gives
+$A_{i,S}\hookrightarrow A_{i,S'}=A_{i,S}\otimes_S S'$. The new
+rings are again domains, since their reductions $A_{i,B'}$ embed
+in $A_i$ and idempotents lift.
+
+Gabber's affine proper base change theorem \cite{Gab}, applied to
+the Henselian pair $(A_{i,S'},J'A_{i,S'})$, identifies
+\[
+ H^3(A_{i,S'},D(2))\xrightarrow{\ \sim\ }H^3(A_{i,B'},D(2)).
+\]
+Here one may again pass to the colimit from finite coefficients.
+Thus $\alpha_{i,\ell}$ pulls back to zero on $A_{i,S'}$.
+By the injections just proved, its generic value there is the
+$\ell$-component of the Rost invariant of the base-changed torsor.
+All required components vanish. The field criterion and
+Lemma~\ref{lem:end} applied over $S'$ conclude the proof.
+\end{proof}
+
+\section{Moving a rational section on a threefold}\label{sec:move}
+
+When $\ell=p$, the purity and Kummer calculation of
+Section~\ref{sec:purity} does not apply across the closed fibre.
+Instead of extending an invariant, we will lift a finite algebra
+over which the torsor splits. We first construct the algebra for a
+general smooth projective scheme.
+
+\begin{theorem}\label{th:move}
+Let $(R,\mm,k)$ be an excellent regular local ring of dimension three,
+$K=\Frac R$, and
+$X/R$ smooth projective with geometrically integral fibres. If
+$X(K)\ne\varnothing$, then for every integer $M>1$ there is a
+finite locally free $R$-algebra $T$ of positive rank coprime to $M$
+such that $\Spec T\to\Spec R$ is a local complete intersection and
+$X(T)\ne\varnothing$.
+\end{theorem}
+
+The closure of a rational section need not be finite. For example,
+the closure of $[x:y]$ in $\PP^1_R$ for two regular parameters
+is the blowup of $(x,y)$, with a projective line above the closed
+point. To lower the dimension of the closed fibre we cut out a
+complete intersection containing a regular embedding and take the
+residual scheme. If the conormal matrix loses at most one rank, the
+residual operation locally replaces one equation $v$ by a factor
+$h$ of a product $hv$. This simple local description will allow the
+operation to be repeated.
+
+\subsection{A regular model}
+
+Choose a projective embedding of $X$ and clear denominators of the
+coordinates of a $K$-point. The coordinates generate a nonzero ideal
+of $R$. By principalization on an excellent regular threefold
+\cite[\S4, Proposition~4.4]{CP}, a succession of blowups in regular
+centres makes this ideal invertible. The resulting $Z$ is regular,
+integral and projective birational over $R$. The coordinates define
+a morphism from $Z$ to projective space which factors through $X$,
+since it does so generically and $Z$ is integral.
+
+Take the graph together with a projective embedding of $Z$ over $R$.
+This gives a closed immersion
+\[
+ Z\lhook\joinrel\longrightarrow Y=X\times_R\PP^N_R,\qquad
+ n=\dim(Y/R)\ge 2,
+\]
+increasing $N$ if necessary. Both schemes are regular, so the
+immersion is regular. Its codimension is $n$, as may be checked at
+the generic point. The dimension formula over the excellent local
+base gives $\dim Z=3$, and $\dim Z_k\le 2$ since $Z_k$ is a proper
+closed subset. The generic fibre has length one.
+
+\subsection{A residual intersection}
+
+\begin{lemma}\label{lem:cut}
+Let $Z\hookrightarrow Y$ be a regular immersion of codimension
+$n$ with finite generic fibre of length $m$ coprime to $M$ and
+$\dim Z_k\le b$ for $b\in\{1,2\}$. After a finite étale local
+extension of degree coprime to $M$, allowing degree one, there is
+a regular immersion $Z'\hookrightarrow Y$ of codimension $n$
+with finite generic fibre satisfying
+\begin{equation}\label{eq:step}
+ \dim Z'_k\le b-1,\qquad
+ \length(Z'_K)\equiv -m\pmod M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a relatively very ample bundle $\mathcal L$ on $Y$ and a
+sufficiently large multiple $a$ of $M$. Take global generators
+$\sigma_1,\ldots,\sigma_l$ of $\I_Z\otimes\mathcal L^a$.
+We seek $n$ linear combinations $s_1,\ldots,s_n$.
+
+\smallskip\noindent
+\emph{Coefficients on the closed fibre.}
+First work in the affine space of $n\times l$ coefficient matrices
+over $k$. Off $Z_k$, at a fixed geometric point of $Y_k$, vanishing
+of the first $j$ combinations imposes $j$ independent linear
+conditions. Hence on a dense open of coefficient space their common
+zero set off $Z_k$ has dimension at most $n-j$, simultaneously for
+$1\le j\le n$.
+
+On $Z_k$ use the images of the sections in the rank-$n$ bundle
+\[
+ \left((\I_Z/\I_Z^2)\otimes\mathcal L^a\right)|_{Z_k}.
+\]
+In particular this is the restriction of the conormal bundle on the
+total space. Its formation here requires no flatness of $Z/R$.
+At each geometric point, evaluation onto $n\times n$ matrices is
+surjective. The corank-at-least-two locus has codimension four,
+and the singular matrices have codimension one. Thus the first
+incidence variety has dimension at most $nl+b-4<nl$ and the second
+at most $nl+b-1$. On a dense open the first locus is empty and
+the second has fibre dimension at most $b-1$. These bounds follow
+by applying the generic fibre dimension theorem to the dominant
+components of each incidence scheme and excluding the closures of
+the other images. This also gives the required open over $k$ for
+the incidence conditions off $Z_k$. The estimates use only the
+underlying supports.
+
+If $k$ is infinite choose a rational point of this open. If $k$ is
+finite, a nonempty principal open contained in it has a point over
+every sufficiently large finite extension, by the polynomial zero
+bound. Choose the extension degree coprime to $M$. Lift a monic
+irreducible polynomial defining the extension to $R$. The quotient
+is local because its closed fibre is a field, and is finite étale
+because its discriminant is a unit. After this base change the old
+generic fibre still has length $m$, measured over the new fraction
+field. We retain the notation $R,k,K$.
+
+\smallskip\noindent
+\emph{Lifting the coefficients.}
+We arrange that the sections form a regular sequence along their
+common zero scheme. Suppose the first $j-1$ have been chosen.
+Their intersection is Cohen--Macaulay with all associated points
+of codimension $j-1$ in $Y$. No such point lies in $Z$, since
+$j-1<n$. None lies over $\mm$ either. In fact the closure of such
+a point in the closed fibre would have dimension
+$n+3-(j-1)$ by the codimension formula in $Y$, whereas off $Z_k$
+the bound is $n-(j-1)$. For $j=1$ use $\dim Y_k=n$.
+
+Take arbitrary lifts of the prescribed coefficients in row $j$.
+By prime avoidance choose $t\in\mm$ outside all the contractions
+of these associated primes. Add $t^{rh}$ to coefficient $h$ for
+$1\le h\le l$, with $r$ a positive integer. In a local frame at
+each associated point the resulting section evaluates to a nonzero
+polynomial in $t^r$, because some $\sigma_h$ is nonzero there.
+The powers of $t$ are distinct in the residue field of that point
+because its image in the local domain obtained by dividing $R$ by
+the contracted prime is a nonzero nonunit. Only finitely many $r$ are excluded at
+each point. The resulting section avoids every associated point
+while retaining the prescribed residues. This proves the induction.
+Write $W$ for the resulting complete intersection.
+
+\smallskip\noindent
+\emph{The residual ideal.}
+Define $\I_{Z'}=(\I_W:\I_Z)$. Away from $Z$ this defines $W$.
+On $Z$ the locus where the conormal matrix has corank at least
+two is closed and proper over the local base. It misses the closed
+fibre and is therefore empty. Consequently at each point of $Z$
+an $(n-1)$-rowed minor is a unit. Express the sections in local
+regular generators of $\I_Z$ and perform invertible row and column
+operations. We obtain
+\begin{equation}\label{eq:colon}
+ \begin{aligned}
+ I_Z&=(u_1,\dots,u_{n-1},v),\\
+ I_W&=(u_1,\dots,u_{n-1},hv),\\
+ I_{Z'}&=(u_1,\dots,u_{n-1},h).
+ \end{aligned}
+\end{equation}
+Indeed $v$ is a nonzerodivisor modulo the $u_i$, giving the colon
+identity. There $hv$ is also a nonzerodivisor, so the same holds
+for $h$. A unit $h$ means that the residual is empty locally.
+This proves regularity of the immersion wherever the residual is
+nonempty. On $Z_k$ it meets only the vanishing locus of the
+determinant. Off $Z_k$ its closed fibre has dimension at most zero.
+Together these give the first bound of \eqref{eq:step}.
+
+The regular sequence on the smooth generic $n$-fold cuts out a
+zero-dimensional scheme $W_K$. At a point of $Z_K$, write $U$ for
+the local ring of $Y_K$ modulo the $u_i$. The exact sequence
+\[
+ 0\longrightarrow U/(h)\xrightarrow{\ \cdot v\ } U/(hv)
+ \longrightarrow U/(v)\longrightarrow0
+\]
+gives additivity of lengths even at common points of $Z_K$ and
+$Z'_K$. Counting lengths with residue degrees over $K$, the
+complete intersection degree formula gives
+\begin{equation}\label{eq:degree}
+ \length(Z'_K)=a^n\deg_{\mathcal L_K}(Y_K)-m .
+\end{equation}
+This proves the congruence. The new length is positive because it
+is coprime to $M>1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:move}]
+Start with the regular model and apply Lemma~\ref{lem:cut} twice,
+with $b=2$ and then $b=1$. The final residual is projective with
+zero-dimensional closed fibre. By upper semicontinuity of fibre
+dimension for a proper morphism over a local base it is quasi-finite
+everywhere, hence finite. It is Cohen--Macaulay, and at every point
+over the closed point the local dimension is three, by codimension
+$n$ in the smooth ambient scheme. Parameters of the regular base
+form a system of parameters there and hence a regular sequence.
+Miracle flatness gives finite local freeness. The regular immersion
+into $Y$ gives the local complete intersection property.
+
+Over the final local base the rank is $1$ modulo $M$ by
+\eqref{eq:step}. Composition with the finite étale extensions
+preserves the local complete intersection property and multiplies
+the rank by integers coprime to $M$. Projection to $X$ gives the
+claimed point.
+\end{proof}
+
+\section{Lifting the splitting algebra}\label{sec:algebra}
+
+The preceding construction has served its purpose once we have
+the algebra and a flag. We will lift only those data. In particular
+we need no simultaneous resolution of a family of threefolds.
+
+\begin{lemma}\label{lem:alg}
+Let $S$ be a Noetherian regular local ring, let $(S,I)$ be a
+Henselian pair and set $B=S/I$. Every nonzero finite free $B$-algebra
+$T_B$ which is a local complete intersection over $B$ lifts to a
+finite free $S$-algebra $\widetilde T$ of the same rank.
+\end{lemma}
+\begin{proof}
+Choose a presentation $T_B=B[t_1,\dots,t_s]/J_0$.
+Since $T_B$ is a flat local complete intersection with
+zero-dimensional fibres, this presentation defines a regular
+immersion of codimension $s$. Thus $J_0/J_0^2$ is locally free
+of rank $s$. As $T_B$ is semilocal, the module is free. Lift a basis
+to $f_1,\ldots,f_s\in J_0$. Nakayama's lemma gives generation of
+$J_0$ near $\Spec T_B$. More explicitly, the support of
+$J_0/(f_1,\ldots,f_s)$ is disjoint from $V(J_0)$, so its annihilator
+contains some $g\equiv1\bmod J_0$. Inverting $g$ suffices.
+
+Lift the $f_i$ and $g$ to polynomials over $S$. In the open
+$D(\widetilde g)$ take the common zero scheme of the lifted $f_i$.
+Its reduction modulo $I$ is exactly $\Spec T_B$. Its quasi-finite
+locus contains this reduction, since the fibres above $V(I)$ are
+finite. By Zariski's main theorem the quasi-finite locus embeds
+as an open in a finite $S$-scheme. After reduction this open is
+also closed, since $\Spec T_B$ is proper over $B$. Lift its
+idempotent in the finite algebra using the Henselian pair property.
+The corresponding finite summand lies wholly inside the open,
+since the complement has closed image missing the closed point
+of $\Spec S$. Denote the resulting algebra by $\widetilde T$.
+
+At each closed point of $\Spec\widetilde T$ the ambient polynomial
+scheme is regular local of dimension $\dim S+s$. There are $s$
+equations and finiteness bounds the quotient dimension by $\dim S$.
+Thus the equations form a regular sequence and the dimension is
+$\dim S$. Miracle flatness gives flatness at every closed point,
+so $\widetilde T$ is finite free. Reduction recovers the rank.
+\end{proof}
+
+\begin{prop}\label{prop:flag}
+In the notation of Section~\ref{sec:lift}, let $B_H$ be a Borel
+subgroup of $H$. Suppose the twisted flag scheme $E/B_H$ has a
+point over a finite locally free $R$-algebra $T$ of positive rank
+$m$ coprime to $6$, locally a complete intersection over $R$.
+Then $E$ is trivial for all the types in Proposition~\ref{prop:list},
+without a restriction on $p$ or the dimension.
+\end{prop}
+\begin{proof}
+The flag gives a $B_H$-reduction over $T$. The ring $T$ is
+semilocal. A maximal torus of $B_H$ is quasi-trivial by
+\cite[Lemma~2.1]{Ces}, so has trivial first cohomology over $T$.
+The unipotent radical has a filtration with vector group quotients,
+whose first cohomology vanishes over an affine scheme. Hence
+$E(T)\ne\varnothing$.
+
+Spread $T$ and this point to the model $B$ of Section~\ref{sec:model}.
+For the algebra, descend the multiplication table in a free basis,
+the unit and the finitely many identities. Its reduction over the
+residue field of $B$ is a complete intersection locally, since
+this holds after extending that field to $k$ and the property
+descends under field extension. By the fibre criterion for flat
+finitely presented morphisms and openness of the local complete
+intersection locus, $T_B$ has that property everywhere. Indeed the
+complement has closed image under the finite morphism and misses
+the closed point. The section descends by finite presentation.
+
+Apply Lemma~\ref{lem:alg} to $(S,JS)$ in \eqref{eq:span}.
+The pair $(\widetilde T,J\widetilde T)$ is Henselian, so
+\cite[Theorem~2.1.6(a)]{BC} gives $E_S(\widetilde T)\ne\varnothing$
+by injectivity on torsor classes. For each $i$ the algebra
+$\widetilde T\otimes_S F_i$ has dimension $m$ over $F_i$, and the
+corresponding torsor $E_{i,S}$ is trivial over that algebra.
+Write $L_j$ for the residue fields of its local Artin factors and
+$e_j$ for their lengths. For a factor other than type $A$ set
+$\alpha=r_{H_{i,F_i}}(E_{i,F_i})$. Restriction and corestriction give
+\begin{equation}\label{eq:transfer}
+ m\alpha=\sum_j e_j\corestr_{L_j/F_i}\res_{L_j/F_i}\alpha=0,
+ \qquad m=\sum_j e_j[L_j:F_i].
+\end{equation}
+Here $H_{i,F_i}$ and $E_{i,F_i}$ denote the generic fibres of the
+lifts over $A_{i,S}$. The fields have characteristic zero, so the extensions are
+separable. This calculation uses no reducedness of the splitting
+algebra. Since $m$ is coprime to $6$, Section~\ref{sec:field}
+gives generic triviality for each factor, treating split type $A$
+directly. Apply Lemma~\ref{lem:end}.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{prop:list} and Theorem~\ref{th:main}]
+Proposition~\ref{prop:good} settles the first column. In excellent
+dimension three, $E/B_H$ is smooth projective with geometrically
+integral fibres and has a $K$-point. Apply Theorem~\ref{th:move}
+with $M=6$, followed by Proposition~\ref{prop:flag} and the
+reduction to $H$ in Section~\ref{sec:lift}. This proves the second
+column, including residue characteristics two and three. Taking
+the first row gives Theorem~\ref{th:main}.
+\end{proof}
+
+\clearpage
+\section{Comparing octonion algebras}\label{sec:g2}
+
+Throughout this section assume $p\ne2$ or that $R$ is excellent
+of dimension three. Write $\HH$ for the hyperbolic plane with
+quadratic form $xy$. We call a quadratic form nonsingular when
+its polar pairing is perfect.
+
+\begin{lemma}\label{lem:fourteen}
+A nonsingular quadratic form of rank $14$ over $R$ which becomes
+hyperbolic over $K$ is hyperbolic over $R$.
+\end{lemma}
+\begin{proof}
+The isometry torsor from $\HH^7$ to the given form is an
+$\mathrm O_{14}$-torsor. The quotient by $\SO_{14}$ is finite
+étale with structure group $\ZZ/2$ by the Dickson invariant,
+including in residue characteristic two
+\cite[Theorem~C.2.11 and Remark~C.2.12]{Con}.
+Choose a generic isometry. Its image in the quotient extends to
+an $R$-section by finiteness and normality of $R$. The fibre over
+this section is an $\SO_{14}$-torsor trivialized generically by the
+chosen isometry. Proposition~\ref{prop:list} applies to the split
+group $\SO_{14}$ of type $D_7$, giving an integral isometry.
+\end{proof}
+
+The difference of two octonion norms has rank $16$. The field
+criterion of Section~\ref{sec:field} stops at $D_7$. Both norms
+represent $1$, which supplies the missing hyperbolic plane.
+We record the integral cancellation argument to handle small
+residue fields as well.
+
+\begin{lemma}\label{lem:cancel}
+Over a local ring, hyperbolic planes cancel from isometries of
+nonsingular quadratic spaces. In particular, two nonsingular forms
+$q,q'$ of equal rank are isometric if $q\perp(-q')$ is hyperbolic.
+\end{lemma}
+\begin{proof}
+In $\HH\perp V$ write the form as
+$Q(ae+cf+z)=ac+q_V(z)$ with $e,f$ the standard hyperbolic pair.
+Write $b$ for the polar pairing. For $u\in V$ the formulas
+\begin{equation}\label{eq:trans}
+ e\mapsto e,\qquad f\mapsto f+u-q_V(u)e,\qquad
+ z\mapsto z-b(u,z)e \quad (z\in V)
+\end{equation}
+give an isometry by expansion, with inverse obtained by replacing
+$u$ by $-u$.
+
+For a unimodular isotropic vector $ae+cf+z$ arrange that $a$ is a
+unit. Interchange $e,f$ if $c$ is a unit. If both coefficients are
+nonunits, then $z$ is unimodular and we can take $b(u,z)$ a unit
+in \eqref{eq:trans}. Rescale the hyperbolic basis so that the first
+coefficient is one. The analogous map fixing $f$ with parameter
+$-z$ kills the current $V$-coordinate, and isotropy gives $e$.
+Its isotropic companion now has $f$-coefficient one. Apply
+\eqref{eq:trans} with the negative of the companion's $V$-coordinate
+to send it to $f$ while fixing $e$. Moving the image pair of a
+stable isometry in this way and restricting to the complements
+cancels a plane.
+
+The diagonal in $q'\perp(-q')$ is a direct summand Lagrangian.
+To exhibit a hyperbolic decomposition, pair a basis vector $v$
+of the Lagrangian with $w$ satisfying $b(v,w)=1$, replace $w$
+by $w-Q(w)v$, and repeat in the complement with the projected
+Lagrangian.
+Adding $q'$ to $q\perp(-q')$ thus gives a stable isometry of
+$q$ with $q'$. Cancel the planes just constructed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:g2}]
+Torsors for split $G_2$ classify forms of the split octonion
+algebra \cite{AG}. Let $C,C'$ be two such algebras isomorphic over
+$K$, with norms $n,n'$. In $Q=n\perp(-n')$ the vector $v=(1,1)$
+is unimodular and isotropic. The polar pairing is perfect, so
+the construction in Lemma~\ref{lem:cancel} splits off a hyperbolic
+plane without division by two. Its orthogonal complement is free
+of rank $14$ and is generically hyperbolic by cancellation over $K$.
+Lemma~\ref{lem:fourteen} makes it hyperbolic over $R$. Consequently
+$n\simeq n'$ by Lemma~\ref{lem:cancel}. Bix's local isomorphism
+theorem \cite[Lemma~1.1]{Bix} now gives $C\simeq C'$.
+
+This proves injectivity for split $G_2$. Its centre and diagram
+automorphism group are trivial, so its automorphism group is the
+group itself \cite[Exp.~XXIV]{SGA}. Every form is therefore a pure
+inner twist. Twisting gives bijections on the two sets of torsor
+classes compatible with restriction to $K$, proving injectivity
+for every form.
+\end{proof}
+
+\section{A parabolic criterion and the remaining cases}\label{sec:limits}
+
+The field criterion fails for $E_8$. The compact real form has zero
+Rost invariant \cite[proof of Theorem~8.8]{Sem}. This example concerns
+the detection of field torsors and gives no counterexample over $R$.
+There is nevertheless a useful consequence of Proposition~\ref{prop:list}.
+
+\begin{cor}\label{cor:eight}
+Let $G$ be split of type $E_8$ and $E$ a generically trivial
+$G$-torsor. If $p>3$, or if $R$ is excellent of dimension three,
+then $E$ is trivial if and only if $\Aut_G(E)$ has a proper
+parabolic subgroup over $R$.
+\end{cor}
+\begin{proof}
+The forward implication follows from splitness. A parabolic of the
+twisted group gives a point of $E/P$, where $P$ is the standard
+parabolic of its type. Projecting to a larger parabolic permits us
+to take $P$ maximal. Write $L$ for its standard Levi. The
+$P$-reduction gives an $L$-torsor from which $E$ is induced,
+since even after twisting by $L$ the unipotent radical has a
+filtration by vector groups \cite[Exp.~XXVI]{SGA}. In a generic
+trivialization of $E$ the reduction is a point of $(G/P)(K)$.
+By conjugacy of parabolics of fixed type, $G(K)$ acts transitively
+on these points. Hence the reduction and its $L$-torsor are
+generically trivial.
+
+Number the chain $1,3,4,5,6,7,8$ with $2$ attached to $4$.
+Deleting the indicated vertex gives the derived diagram of $L$.
+The last column records the sufficient condition in arbitrary
+dimension obtained from Proposition~\ref{prop:list}.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+Deleted vertex & Derived type & Condition\\
+\midrule
+1 & $D_7$ & $p\ne 2$\\
+2 & $A_7$ & all $p$\\
+3 & $A_1+A_6$ & all $p$\\
+4 & $A_1+A_2+A_4$ & all $p$\\
+5 & $A_3+A_4$ & all $p$\\
+6 & $A_2+D_5$ & $p\ne 2$\\
+7 & $A_1+E_6$ & $p>3$\\
+8 & $E_7$ & $p>3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In excellent dimension three every row works at every prime.
+The proposition trivializes the $L$-torsor, hence also $E$.
+\end{proof}
+
+The missing parabolic is one in the \emph{twist}. Properness of
+a flag variety extends a generic flag over every height-one
+localization but need not extend it across codimension two, as
+the example $[x:y]$ illustrates. In dimension three we could use
+$M=30$ in Theorem~\ref{th:move} for a split $E_8$-torsor. The
+lift would have zero Rost invariant by \eqref{eq:transfer}, since
+the split index is $60$. It would also split over an odd-degree
+field extension, so Semenov's invariant would vanish
+\cite[Theorem~8.7]{Sem}. That theorem detects splitting after an
+odd-degree extension. These deductions do not furnish a point
+over the original field.
+
+Two further limitations concern the main theorems. For ramified
+rings of dimension at least three outside the excellent
+three-dimensional case we leave the first row at $p=2,3$ and the
+$G_2$ comparison at $p=2$ untreated. The threefold proof needs
+principalization, and a closed fibre of dimension at least four
+can also meet the corank-two locus in Lemma~\ref{lem:cut}.
+Finally, Theorem~\ref{th:main} concerns the distinguished fibre.
+The Rost invariant need not separate nontrivial classes even for
+split $F_4$ over a field \cite[Remark~0.6]{Gar}. The argument leaves
+open comparison of arbitrary inner twists in the ramified case.
+
+\section*{Finite checks}
+
+The companion program \texttt{verify.py} checks finite instances of the cyclic
+calculation \eqref{eq:eigen}, coniveau indices, matrix ranks,
+the residual identity \eqref{eq:colon}, the degree and transfer
+arithmetic, and the isometries in \eqref{eq:trans}. It also
+recomputes the Levi table from simple reflections. For example,
+in five rank-four models over $\ZZ/2$, $\ZZ/3$ and $\ZZ/4$ it
+compares the orbit of the standard hyperbolic pair with the full
+set of ordered hyperbolic pairs. The general arguments for purity,
+moving, lifting and descent are independent of these finite checks.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+
+\bibitem{AG}
+S.~Alsaody and P.~Gille,
+\emph{Isotopes of octonion algebras, $G_2$-torsors and triality},
+Adv. Math. \textbf{343} (2019), 864--909.
+\doi{10.1016/j.aim.2018.12.003}.
+
+\bibitem{Bix}
+R.~Bix, \emph{Isomorphism theorems for octonion planes over local rings},
+Trans. Amer. Math. Soc. \textbf{266} (1981), no.~2, 423--439.
+\doi{10.1090/S0002-9947-1981-0617543-0}.
+
+\bibitem{BC}
+A.~Bouthier and K.~Česnavičius,
+\emph{Torsors on loop groups and the Hitchin fibration},
+Ann. Sci. Éc. Norm. Supér. (4) \textbf{55} (2022), no.~3, 791--864.
+\doi{10.24033/asens.2506}.
+
+\bibitem{BMTW}
+M.~K.~Brown, C.~Miller, P.~Thompson and M.~E.~Walker,
+\emph{Cyclic Adams operations}, J. Pure Appl. Algebra
+\textbf{221} (2017), no.~7, 1589--1613.
+\doi{10.1016/j.jpaa.2016.12.018}.
+
+\bibitem{Ces}
+K.~Česnavičius,
+\emph{Grothendieck--Serre in the quasi-split unramified case},
+Forum Math. Pi \textbf{10} (2022), e9, 1--30.
+\doi{10.1017/fmp.2022.5}.
+
+\bibitem{Cher}
+V.~Chernousov,
+\emph{Variations on a theme of groups splitting by a quadratic extension
+and Grothendieck--Serre conjecture for group schemes $F_4$ with trivial
+$g_3$ invariant}, Doc. Math., Extra Volume Suslin (2010), 147--169.
+\doi{10.4171/DMS/5/4}.
+
+\bibitem{Con}
+B.~Conrad, \emph{Reductive group schemes}, in
+\emph{Autour des schémas en groupes}, vol.~I,
+Panor. Synthèses \textbf{42--43}, Soc. Math. France, Paris, 2014,
+93--444. \href{https://math.stanford.edu/~conrad/papers/luminysga3.pdf}{Author's text}.
+
+\bibitem{CP}
+V.~Cossart and O.~Piltant,
+\emph{Resolution of singularities of arithmetical threefolds},
+J. Algebra \textbf{529} (2019), 268--535.
+\doi{10.1016/j.jalgebra.2019.02.017}.
+Proposition numbering as in the \href{https://arxiv.org/abs/1412.0868}{authors' text}.
+
+\bibitem{SGA}
+M.~Demazure and A.~Grothendieck (eds.),
+\emph{Schémas en groupes III. Structure des schémas en groupes réductifs},
+SGA~3, Lecture Notes in Math. \textbf{153}, Springer, Berlin, 1970.
+\doi{10.1007/BFb0059027}.
+
+\bibitem{Feld}
+N.~Feld, \emph{On a question of Swan, after Popescu}, preprint (2026).
+\href{https://hexagonmath.org/2612.01140}{Hexagon 2612.01140}.
+
+\bibitem{Gab}
+O.~Gabber, \emph{Affine analog of the proper base change theorem},
+Israel J. Math. \textbf{87} (1994), nos.~1--3, 325--335.
+\doi{10.1007/BF02773001}.
+
+\bibitem{Gar}
+R.~S.~Garibaldi,
+\emph{The Rost invariant has trivial kernel for quasi-split groups of low rank},
+Comment. Math. Helv. \textbf{76} (2001), no.~4, 684--711.
+\doi{10.1007/s00014-001-8325-8}.
+
+\bibitem{Guo}
+N.~Guo, \emph{Grothendieck--Serre for quasi-split groups over
+two-dimensional regular local rings}, preprint (2026).
+\arxiv{2611.29864}.
+
+\bibitem{KMRT}
+M.-A.~Knus, A.~Merkurjev, M.~Rost and J.-P.~Tignol,
+\emph{The Book of Involutions}, Amer. Math. Soc. Colloq. Publ.
+\textbf{44}, Amer. Math. Soc., Providence, RI, 1998.
+\doi{10.1090/coll/044}.
+
+\bibitem{PP}
+I.~Panin and K.~Pimenov,
+\emph{Rationally isotropic quadratic spaces are locally isotropic: II},
+Doc. Math., Extra Volume Suslin (2010), 515--523.
+\doi{10.4171/DMS/5/15}.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu,
+\emph{Odd multisections and Grothendieck--Serre over ramified local rings},
+preprint (2026). \doi{10.5281/zenodo.25718657}.
+
+\bibitem{Quillen}
+D.~Quillen, \emph{Higher algebraic $K$-theory: I}, in
+\emph{Algebraic $K$-Theory, I: Higher $K$-Theories},
+Lecture Notes in Math. \textbf{341}, Springer, Berlin, 1973, 85--147.
+\doi{10.1007/BFb0067053}.
+
+\bibitem{Riou}
+J.~Riou, \emph{Classes de Chern, morphismes de Gysin, pureté absolue},
+in L.~Illusie, Y.~Laszlo and F.~Orgogozo (eds.),
+\emph{Travaux de Gabber sur l'uniformisation locale et la cohomologie
+étale des schémas quasi-excellents}, Astérisque \textbf{363--364}
+(2014), Exp.~XVI, 301--349.
+\href{https://www.numdam.org/book-part/AST_2014__363-364__301_0/}{Numdam}.
+
+\bibitem{Sansuc}
+J.-J.~Sansuc, \emph{Groupe de Brauer et arithmétique des groupes
+algébriques linéaires sur un corps de nombres}, J. Reine Angew. Math.
+\textbf{327} (1981), 12--80.
+\doi{10.1515/crll.1981.327.12}.
+
+\bibitem{Sem}
+N.~Semenov, \emph{Motivic construction of cohomological invariants},
+Comment. Math. Helv. \textbf{91} (2016), no.~1, 163--202.
+\doi{10.4171/CMH/382}.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/09XI}{Henselian pairs},
+\href{https://stacks.math.columbia.edu/tag/0AGV}{Henselization of pairs},
+\href{https://stacks.math.columbia.edu/tag/09ZL}{finite étale algebras}
+and \href{https://stacks.math.columbia.edu/tag/03Q4}{étale cohomology and limits}.
+
+\bibitem{Tur}
+A.~Tursunbaev, \emph{The Colliot-Thélène conjecture on the isotropy
+of quadratic forms}, preprint (2026). \arxiv{2612.04284}.
+
+\bibitem{Weibel}
+C.~A.~Weibel, \emph{The $K$-book: An Introduction to Algebraic
+$K$-theory}, Grad. Stud. Math. \textbf{145}, Amer. Math. Soc.,
+Providence, RI, 2013. \doi{10.1090/gsm/145}.
+
+\end{thebibliography}
+\end{document}

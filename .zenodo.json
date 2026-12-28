@@ -1,0 +1,34 @@
+{
+  "title": "Grothendieck–Serre for quasi-split exceptional groups in mixed characteristic",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>Let R be a regular local ring of mixed characteristic (0,p), with fraction field K. For quasi-split reductive groups with geometric simple factors of types F<sub>4</sub>, E<sub>6</sub> and E<sub>7</sub>, every torsor trivial over K is trivial over R if p &gt; 3 in arbitrary dimension or if R is excellent of dimension three at any prime. This includes outer E<sub>6</sub> and central quotients. For every form of G<sub>2</sub>, restriction on torsor classes is injective at odd primes in all dimensions and at 2 in excellent dimension three. Ramification is allowed and no Henselian hypothesis is imposed.</p><p>We obtain generic triviality of a lift to an unramified local ring in two ways. In arbitrary dimension a calculation with supports gives exactness in degree three for divisible prime-to-p coefficients. On excellent threefolds residual intersections produce a finite flat local complete intersection carrying a flag, with rank coprime to any prescribed integer. For split E<sub>8</sub> we give a criterion in terms of a proper parabolic in the twisted group.</p>",
+  "keywords": [
+    "Grothendieck–Serre conjecture",
+    "exceptional algebraic groups",
+    "mixed characteristic",
+    "Rost invariant",
+    "regular local rings",
+    "torsors",
+    "octonion algebras"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/grothendieck-serre-quasisplit-exceptional-groups-mixed-characteristic",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

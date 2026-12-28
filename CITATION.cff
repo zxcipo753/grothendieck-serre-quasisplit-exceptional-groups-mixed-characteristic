@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the paper for the mathematical results and the accompanying program for the finite calculations."
+title: "Grothendieck–Serre for quasi-split exceptional groups in mixed characteristic (finite checks)"
+version: 1.0.0
+date-released: "2026-12-29"
+repository-code: https://github.com/zxcipo753/grothendieck-serre-quasisplit-exceptional-groups-mixed-characteristic
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: https://orcid.org/0009-0009-2486-2485
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: https://orcid.org/0009-0008-3096-1669
+preferred-citation:
+  type: unpublished
+  title: "Grothendieck–Serre for quasi-split exceptional groups in mixed characteristic"
+  year: 2026
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: https://orcid.org/0009-0009-2486-2485
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: https://orcid.org/0009-0008-3096-1669
+  url: https://github.com/zxcipo753/grothendieck-serre-quasisplit-exceptional-groups-mixed-characteristic
