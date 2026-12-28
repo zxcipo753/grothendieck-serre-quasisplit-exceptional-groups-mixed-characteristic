@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the paper for the mathematical results and the accompanying program for the finite calculations."
 title: "Grothendieck–Serre for quasi-split exceptional groups in mixed characteristic (finite checks)"
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-29"
 repository-code: https://github.com/zxcipo753/grothendieck-serre-quasisplit-exceptional-groups-mixed-characteristic
 authors:

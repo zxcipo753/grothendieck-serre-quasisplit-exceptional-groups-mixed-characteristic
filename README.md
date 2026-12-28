@@ -24,7 +24,9 @@ Theorem 1.1 includes outer $E_6$, central quotients, central tori and permutatio
 
 The paper leaves open general comparison for arbitrary inner twists in the first row, the remaining small-prime cases in ramified dimension at least three, and the existence of the required parabolic for the $E_8$ twist. It does not settle the full Grothendieck–Serre conjecture.
 
-The introduction explains the overlap with [Odd multisections and Grothendieck–Serre over ramified local rings](https://doi.org/10.5281/zenodo.25718657), including the alternative proof for $G_2$. The recent preprints discussed there are cited for comparison. Neither argument depends on an unrefereed third-party preprint.
+Theorem 1.2 independently reproves the full $G_2$ result of [Odd multisections and Grothendieck–Serre over ramified local rings](https://doi.org/10.5281/zenodo.25718657). In excellent dimension three and mixed characteristic, Lemmas 4(a) and 5 of that paper already give a monogenic finite étale algebra of rank $1$ modulo $M$ for the schemes in Theorem 5.1.
+
+Sections 3 and 5 compare the proofs with [Feld’s Gersten injectivity with invertible finite coefficients](https://arxiv.org/abs/2611.36727v2). His Theorem 10.5 gives the generic injectivity used in Section 4 after passage to a filtered colimit. His Theorem 7.18(i) gives the multisections in Theorem 5.1 once a regular projective model is available. Section 6 explains how to use a splitting algebra to trivialize the original torsor by applying the Rost invariant to the lift. Both arguments for Theorem 1.1 are independent of these preprints.
 
 ## Reproduction
 

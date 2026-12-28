@@ -58,7 +58,7 @@ Let $R$ be a regular local ring of mixed characteristic $(0,p)$, possibly
 ramified. We prove that generically trivial torsors under quasi-split
 groups of types $F_4$, $E_6$ and $E_7$ are trivial if $p>3$, or if $R$
 is excellent of dimension three. This includes outer $E_6$ and central
-quotients. For every form of $G_2$ we prove injectivity on torsor
+quotients. For every form of $G_2$ we reprove injectivity on torsor
 classes if $p$ is odd or $R$ is excellent of dimension three. No
 Henselian hypothesis is needed. We lift torsors to an unramified
 local ring. Away from $p$, a degree-three purity calculation with
@@ -160,32 +160,53 @@ prime. This proof is independent of the degree-three calculation.
 
 \subsection{Related results and scope}
 
-The geometric argument is related to the moving method of
-Panin and Pimenov \cite{PP}. Tursunbaev \cite[Lemma~2.1]{Tur} lowers
-the dimensions of closed fibres while preserving odd generic degree
-after a rational extension of the base. Here we take residual ideals
-in a fixed smooth ambient scheme and control the conormal matrix at
-every point of the closed fibre. We obtain a finite flat algebra over
-the original ring, of rank coprime to any prescribed integer.
-
 Guo \cite[Theorem~1.1]{Guo} treats quasi-split groups on regular
-local surfaces. A different approach in the authors' paper
-\cite[Theorem~2]{PW} produces a monogenic finite étale splitting
-algebra of rank $1$ modulo $N$ for generically trivial semisimple
-torsors. It applies for every $N\ge2$ in excellent dimension at most
-three, and for $N$ prime to $p$ under an arithmetic hypothesis on
-the base. The corollary following that theorem uses Feld's regular
-approximation theorem \cite[Theorem~1.1]{Feld} to remove the latter
-hypothesis. Taking $N=6$ would therefore also supply the input to
-Proposition~\ref{prop:flag} for the groups of Theorem~\ref{th:main}
-after simply connected reduction.
+local surfaces. In higher dimension the distinction between finding
+a splitting algebra and descending a trivialization is essential.
+As observed in \cite[\S9]{PW}, splitting ranks alone give no
+transfer on nonabelian $H^1$. The general triviality assertion of
+\cite[Theorem~19]{PW} imposes conditions on the components of the
+reduced special fibre and assumes that $(R,pR)$ is a Henselian pair.
+The key step in Proposition~\ref{prop:flag} is to lift the splitting
+algebra along with the torsor. Over the generic point of the
+unramified base, restriction and corestriction then kill the Rost
+invariant of each lifted factor.
 
-Theorem~\ref{th:g2} gives an alternative proof of the $G_2$ result
-in \cite[Theorem~1 and the corollary following Theorem~2]{PW}.
+Our construction is related to the moving method of Panin and
+Pimenov \cite{PP}.
+Tursunbaev \cite[Lemma~2.1]{Tur} lowers closed fibre dimensions
+while preserving odd generic degree after a rational extension.
+Feld's regular multisection theorem \cite[Theorem~7.18(i)]{Gersten}
+already gives the conclusion of Theorem~\ref{th:move} once one has
+a regular projective model of the rational section. We explain the
+deduction in Section~\ref{sec:move}. Our direct proof uses two
+residual intersections in a fixed smooth ambient scheme. Feld also
+proves the generic injectivity used in Section~\ref{sec:transport}
+\cite[Theorem~10.5]{Gersten}. To extend the invariant,
+Section~\ref{sec:purity} also identifies the image of restriction
+in degree three with the unramified classes.
+
+In mixed characteristic and excellent dimension three, our earlier
+Lemmas~4(a) and~5 in \cite{PW} give more for every $X$ in
+Theorem~\ref{th:move}. The regular birational model in Lemma~4(a)
+is a local complete intersection of virtual relative dimension zero.
+Taking $a=1$, $V=X$ and $N=M$ in Lemma~5 gives a point of $X$ over
+a monogenic finite étale algebra of rank $1$ modulo $M$.
+For generically trivial semisimple torsors, \cite[Theorem~2]{PW}
+gives such a splitting algebra directly for every $N\ge2$ in
+excellent dimension at most three. For $N$ prime to $p$, the
+corollary following that theorem uses Feld's regular approximation
+\cite[Theorem~1.1]{Feld} to remove the arithmetic hypothesis in
+arbitrary dimension. Thus $N=6$ suffices in both ranges of
+Theorem~\ref{th:main} after simply connected reduction.
+
+Theorem~\ref{th:g2} gives an independent proof of the entire $G_2$
+assertion of \cite[Theorem~1(3) and the corollary following Theorem~2]{PW}.
 At odd primes the isometry result of \cite[Corollary~6.4]{Tur}
 also applies to octonion norms. Our proof passes through the split
-group $\Spin_{14}$. All comparisons with \cite{Feld,Guo,PW,Tur}
-are for context only. Neither lifting argument uses those results.
+group $\Spin_{14}$. We cite \cite{Gersten,Feld,Guo,PW,Tur} for
+comparison only. Both proofs of Theorem~\ref{th:main} are independent
+of these preprints.
 
 \section{Reduction to an unramified local ring}\label{sec:lift}
 
@@ -329,6 +350,16 @@ The following residue sequence is exact.
  \bigoplus_{x\in X^{(1)}} H^2(\kappa(x),D(1)).
 \end{equation}
 \end{prop}
+
+For a finite étale algebra over a Noetherian regular local ring,
+Feld \cite[Theorem~10.5]{Gersten} proves generic injectivity in all
+degrees for finite locally constant abelian sheaves of invertible
+order. Passing to the filtered colimit for $\ZZ/\ell^r(2)$ gives
+the injectivity used in Section~\ref{sec:transport}, including over
+the local Henselizations there. To extend a class from $F$ we also
+need to identify the image with the kernel of the residues. We prove
+both assertions for the semilocal domains above using localization
+and absolute purity.
 
 The obstruction to the two assertions in \eqref{eq:exact} occurs
 one row lower in the coniveau spectral sequence. That row involves
@@ -700,16 +731,59 @@ increasing $N$ if necessary. Both schemes are regular, so the
 immersion is regular. Its codimension is $n$, as may be checked at
 the generic point. The dimension formula over the excellent local
 base gives $\dim Z=3$, and $\dim Z_k\le 2$ since $Z_k$ is a proper
-closed subset. The generic fibre has length one.
+closed subset. The generic fibre is $\Spec K$.
+
+\smallskip\noindent
+\emph{Comparison with regular multisections.}
+Feld \cite[Proposition~7.14]{Gersten} lowers a positive closed
+fibre dimension while reversing the sign of the generic degree modulo a
+prime $\ell$. For each $\ell\mid M$, take $C=Z$ and $U=X$ in
+\cite[Theorem~7.18(i)]{Gersten}. Smoothness over the regular base
+gives regularity and flatness of $X$. The geometric fibres are pure
+of constant dimension, and $Z_K$ has degree one. The theorem gives
+a regular scheme $T_\ell$ mapping to $X$, finite locally free over
+$R$ of rank $r_\ell$ prime to $\ell$. This works even in equal
+characteristic and even if $\ell$ is the residue characteristic.
+Embed $T_\ell$ as a closed subscheme of affine space over $R$.
+Both schemes are regular, so this is a regular closed immersion
+and $T_\ell$ is a local complete intersection over $R$.
+As $\gcd(M,(r_\ell)_{\ell\mid M})=1$, we can choose
+integers $b_\ell$ with $\sum_{\ell\mid M} b_\ell r_\ell\equiv1\pmod M$.
+Replacing them by positive representatives modulo $M$ and taking
+the disjoint union of $b_\ell$ copies of each $T_\ell$ proves the
+assertion of Theorem~\ref{th:move} by this route.
+
+In \cite[Corollary~7.20]{Gersten} invertibility of $\ell$ enters
+in obtaining the initial model by alteration. This gives another
+way to supply the flag in Proposition~\ref{prop:flag} when $p>3$,
+in any dimension. By \cite[Theorem~1.1]{Feld}, $R$ is a filtered
+colimit of regular local rings essentially of finite type over $\ZZ$,
+with local transition maps. Descend the smooth projective flag
+scheme to one such stage. By finite presentation the generic
+section descends at a sufficiently late stage after inverting
+one element whose image in $R$ is nonzero, so it gives a rational
+point on the generic fibre at that stage. Apply the corollary with
+$\ell=2,3$, combine the ranks as above with $M=6$, and base change
+to $R$. Finite flatness, rank and the local complete intersection
+property persist. Descent of the torsor still requires the argument
+of Section~\ref{sec:algebra}.
 
 \subsection{A residual intersection}
 
+For a finite scheme $D$ over the current fraction field $K$ we use
+\[
+ \length(D)=\dim_K\Gamma(D,\OO_D)
+ =\sum_{x\in D} \length_{\OO_{D,x}}(\OO_{D,x})[\kappa(x):K].
+\]
+Thus generic length includes residue degrees and is unchanged by
+extension of the fraction field.
+
 \begin{lemma}\label{lem:cut}
-Let $Z\hookrightarrow Y$ be a regular immersion of codimension
+Let $Z\hookrightarrow Y$ be a regular closed immersion of codimension
 $n$ with finite generic fibre of length $m$ coprime to $M$ and
 $\dim Z_k\le b$ for $b\in\{1,2\}$. After a finite étale local
 extension of degree coprime to $M$, allowing degree one, there is
-a regular immersion $Z'\hookrightarrow Y$ of codimension $n$
+a regular closed immersion $Z'\hookrightarrow Y$ of codimension $n$
 with finite generic fibre satisfying
 \begin{equation}\label{eq:step}
  \dim Z'_k\le b-1,\qquad
@@ -756,9 +830,9 @@ every sufficiently large finite extension, by the polynomial zero
 bound. Choose the extension degree coprime to $M$. Lift a monic
 irreducible polynomial defining the extension to $R$. The quotient
 is local because its closed fibre is a field, and is finite étale
-because its discriminant is a unit. After this base change the old
-generic fibre still has length $m$, measured over the new fraction
-field. We retain the notation $R,k,K$.
+because its discriminant is a unit. Tensoring the generic coordinate
+algebra with the new fraction field preserves its dimension $m$.
+We retain the notation $R,k,K$.
 
 \smallskip\noindent
 \emph{Lifting the coefficients.}
@@ -803,8 +877,8 @@ operations. We obtain
 Indeed $v$ is a nonzerodivisor modulo the $u_i$, giving the colon
 identity. There $hv$ is also a nonzerodivisor, so the same holds
 for $h$. A unit $h$ means that the residual is empty locally.
-This proves regularity of the immersion wherever the residual is
-nonempty. On $Z_k$ it meets only the vanishing locus of the
+Thus $Z'\hookrightarrow Y$ is a regular closed immersion of
+codimension $n$. On $Z_k$ it meets only the vanishing locus of the
 determinant. Off $Z_k$ its closed fibre has dimension at most zero.
 Together these give the first bound of \eqref{eq:step}.
 
@@ -815,9 +889,10 @@ the local ring of $Y_K$ modulo the $u_i$. The exact sequence
  0\longrightarrow U/(h)\xrightarrow{\ \cdot v\ } U/(hv)
  \longrightarrow U/(v)\longrightarrow0
 \]
-gives additivity of lengths even at common points of $Z_K$ and
-$Z'_K$. Counting lengths with residue degrees over $K$, the
-complete intersection degree formula gives
+gives additivity of local lengths even at common points of $Z_K$
+and $Z'_K$. Multiplying by $[\kappa(x):K]$ at each point $x$ and
+summing gives $\length(W_K)=m+\length(Z'_K)$, since $Z'_K$ agrees
+with $W_K$ off $Z_K$. The complete intersection degree formula gives
 \begin{equation}\label{eq:degree}
  \length(Z'_K)=a^n\deg_{\mathcal L_K}(Y_K)-m .
 \end{equation}
@@ -834,7 +909,7 @@ everywhere, hence finite. It is Cohen--Macaulay, and at every point
 over the closed point the local dimension is three, by codimension
 $n$ in the smooth ambient scheme. Parameters of the regular base
 form a system of parameters there and hence a regular sequence.
-Miracle flatness gives finite local freeness. The regular immersion
+Miracle flatness gives finite local freeness. The regular closed immersion
 into $Y$ gives the local complete intersection property.
 
 Over the final local base the rank is $1$ modulo $M$ by
@@ -1179,6 +1254,10 @@ M.~Demazure and A.~Grothendieck (eds.),
 \emph{Schémas en groupes III. Structure des schémas en groupes réductifs},
 SGA~3, Lecture Notes in Math. \textbf{153}, Springer, Berlin, 1970.
 \doi{10.1007/BFb0059027}.
+
+\bibitem{Gersten}
+N.~Feld, \emph{Gersten injectivity with invertible finite coefficients},
+preprint, revised 11 December 2026. \arxiv{2611.36727v2}.
 
 \bibitem{Feld}
 N.~Feld, \emph{On a question of Swan, after Popescu}, preprint (2026).
